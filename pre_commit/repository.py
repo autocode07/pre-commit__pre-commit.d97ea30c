@@ -95,11 +95,6 @@ class Repository(object):
             if language_is_installed(language_name):
                 continue
 
-            # There's potentially incomplete cleanup from previous runs
-            # Clean it up!
-            if self.cmd_runner.exists(language.ENVIRONMENT_DIR):
-                shutil.rmtree(self.cmd_runner.path(language.ENVIRONMENT_DIR))
-
             language.install_environment(self.cmd_runner, language_version)
             # Touch the .installed file (atomic) to indicate we've installed
             open(
