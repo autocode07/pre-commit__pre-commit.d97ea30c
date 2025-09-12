@@ -69,7 +69,6 @@ def get_validator(
 def get_run_function(filenames_help, validate_strategy, exception_cls):
     def run(argv=None):
         argv = argv if argv is not None else sys.argv[1:]
-        parser = argparse.ArgumentParser()
         parser.add_argument('filenames', nargs='*', help=filenames_help)
         args = parser.parse_args(argv)
 
