@@ -74,7 +74,6 @@ class Repository(object):
     def install(self):
         """Install the hook repository."""
         def language_is_installed(language_name):
-            language = languages[language_name]
             return (
                 language.ENVIRONMENT_DIR is None or
                 self.cmd_runner.exists(language.ENVIRONMENT_DIR, '.installed')
