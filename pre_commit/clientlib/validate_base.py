@@ -42,13 +42,6 @@ def get_validator(
         file_contents = open(filename, 'r').read()
 
         try:
-            obj = load_strategy(file_contents)
-        except Exception as e:
-            raise exception_type(
-                'Invalid yaml: {0}\n{1}'.format(os.path.relpath(filename), e),
-            )
-
-        try:
             jsonschema.validate(obj, json_schema)
         except jsonschema.exceptions.ValidationError as e:
             raise exception_type(
